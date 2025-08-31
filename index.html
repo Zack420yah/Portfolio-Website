@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior:smooth;"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IT Portfolio - Zakariya Farouk</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #e3f7fc 0%, #f4f6fa 100%);
+            color: #222;
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(90deg, #00bcd4 0%, #0097a7 100%);
+            color: #fff;
+            padding: 2.5rem 0 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,188,212,0.08);
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            background: #fff;
+            padding: 1.2rem 0;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+            border-bottom: 1px solid #e0e7ef;
+        }
+        nav a {
+            color: #0097a7;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.08rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 24px;
+            transition: background 0.2s, color 0.2s;
+        }
+        nav a:hover, nav a.active {
+            background: #e3f7fc;
+            color: #00bcd4;
+        }
+        section {
+            max-width: 900px;
+            margin: 2.5rem auto;
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,188,212,0.07);
+            display: none;
+        }
+        section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        h2 {
+            font-size: 2rem;
+            color: #0097a7;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .project-card {
+            background: linear-gradient(120deg, #f9fafc 60%, #e3f7fc 100%);
+            border-radius: 12px;
+            padding: 1.2rem 1rem;
+            box-shadow: 0 2px 12px rgba(0,188,212,0.06);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            cursor: pointer;
+            border: 1px solid #e0e7ef;
+        }
+        .project-card:hover {
+            transform: translateY(-7px) scale(1.04);
+            background: linear-gradient(120deg, #e3f7fc 60%, #f9fafc 100%);
+            box-shadow: 0 6px 24px rgba(0,188,212,0.13);
+            border-color: #00bcd4;
+        }
+        .project-card h3 {
+            margin-top: 0;
+            color: #00bcd4;
+            font-size: 1.2rem;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+        .skill {
+            background: linear-gradient(90deg, #e0e7ef 60%, #e3f7fc 100%);
+            padding: 0.6rem 1.3rem;
+            border-radius: 24px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            box-shadow: 0 1px 4px rgba(0,188,212,0.07);
+            border: 1px solid #e0e7ef;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            max-width: 420px;
+            margin: auto;
+        }
+        input, textarea, button {
+            padding: 0.8rem;
+            border-radius: 6px;
+            border: 1px solid #e0e7ef;
+            font-size: 1rem;
+            background: #f9fafc;
+            transition: border 0.2s;
+        }
+        input:focus, textarea:focus {
+            border-color: #00bcd4;
+            outline: none;
+        }
+        button {
+            background: linear-gradient(90deg, #00bcd4 60%, #0097a7 100%);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.08rem;
+            transition: background 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0,188,212,0.09);
+        }
+        button:hover {
+            background: linear-gradient(90deg, #0097a7 60%, #00bcd4 100%);
+            box-shadow: 0 4px 16px rgba(0,188,212,0.15);
+        }
+        .success-message {
+            color: #009688;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 1.1rem;
+            background: #e3f7fc;
+            border-radius: 8px;
+            padding: 0.7rem 0;
+        }
+        footer {
+            background: linear-gradient(90deg, #222 60%, #0097a7 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0 1.5rem 0;
+            margin-top: 2.5rem;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            box-shadow: 0 -2px 12px rgba(0,188,212,0.08);
+        }
+        footer a {
+            color: #00bcd4;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+        @media (max-width: 600px) {
+            section {
+                padding: 1.2rem 0.5rem;
+                border-radius: 10px;
+            }
+            .projects {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            nav {
+                gap: 1rem;
+                font-size: 0.98rem;
+            }
+            .skills-list {
+                gap: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Zakariya Farouk</h1>
+        <p>IT Portfolio | Web Developer & Programmer</p>
+    </header>
+    <nav>
+        <a href="#" data-section="about">About</a>
+        <a href="#" data-section="projects">Projects</a>
+        <a href="#" data-section="skills">Skills</a>
+        <a href="#" data-section="contact">Contact</a>
+    </nav>
+
+    <section id="about" class="active">
+        <h2>About Me</h2>
+        <p>
+            Hi! I'm Zakariya Farouk, a passionate IT professional specializing in web development, programming, and technology solutions. I love building interactive websites and solving complex problems.
+        </p>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects">
+            <div class="project-card" onclick="showProjectDetails('project1')">
+                <h3>Portfolio Website</h3>
+                <p>Responsive personal portfolio built with HTML, CSS, and JavaScript.</p>
+            </div>
+            <div class="project-card" onclick="showProjectDetails('project2')">
+                <h3>Task Manager App</h3>
+                <p>Full-stack task manager using React and Node.js.</p>
+            </div>
+            <div class="project-card" onclick="showProjectDetails('project3')">
+                <h3>Weather Dashboard</h3>
+                <p>Real-time weather dashboard using APIs and vanilla JS.</p>
+            </div>
+            <div class="project-card" onclick="showProjectDetails('project4')">
+                <h3>Finance Tracker</h3>
+                <p>The Personal Finance Tracker is a web-based application built using HTML, CSS, and JavaScript. 
+                    It allows users to easily manage their income and expenses in a clear, user-friendly interface.</p>
+            </div>
+            <div class="project-card" onclick="showProjectDetails('project5')">
+                <h3>Recipe Finder</h3>
+                <p>
+                    A web app that helps users find recipes based on ingredients they have at home, built with HTML, CSS, and JavaScript.
+                </p>
+            </div>
+            <div class="project-card" onclick="showProjectDetails('project6')">
+                <h3>Quiz-App</h3>
+                <p>A web-based quiz application that tests users' knowledge on various topics, built with HTML, CSS, and JavaScript.</p>
+
+            </div>
+        </div>
+        <div id="project-details" style="margin-top:2rem;"></div>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills-list">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Git</span>
+            
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <form id="contactForm">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <div class="success-message" id="successMessage" style="display:none;">
+            Thank you! Your message has been sent.
+        </div>
+    </section>
+
+    <footer style="background:#222;color:#fff;text-align:center;padding:1.5rem 0;margin-top:2rem;"></footer>
+        <p>&copy; 2025 Zakariya Farouk | Email: zakariyafarouk40@gmail.com | GitHub: <a href="https://github.com/zack420yah" target="_blank" style="color:#00bcd4;">zack420yah</a></p>
+    </footer>
+    <script>
+        // Navigation interactivity
+        const navLinks = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section');
+        navLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = link.getAttribute('data-section');
+                sections.forEach(sec => {
+                    sec.classList.remove('active');
+                });
+                document.getElementById(target).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Project details interactivity
+        function showProjectDetails(projectId) {
+            const details = {
+                project1: `<h4>Portfolio Website</h4>
+                    <p>This website showcases my skills, projects, and contact information. Built with modern HTML, CSS, and JavaScript for smooth interactivity.</p>
+                    `,
+                project2: `<h4>Task Manager App</h4>
+                    <p>A productivity app to manage daily tasks, built with Html, Css and Javascript. Features user authentication and real-time updates with LocalStarage.</p>
+                    <a href="https://zack420yah.github.io/task-manager/" target="_blank" style="color:#00bcd4;font-weight:700;">View Demo</a>`,
+                project3: `<h4>Weather Dashboard</h4>
+                    <p>Displays real-time weather data using public APIs. Built with vanilla JavaScript and responsive design principles.</p>
+                    <a href="https://zack420yah.github.io/Weather-App/" target="_blank" style="color:#00bcd4;font-weight:700;">View Demo</a>`,
+                project4: `<h4>Finance Tracker</h4>
+                    <p>The tracker records transactions, calculates the balance automatically, and provides a quick overview of financial activity.</p>
+                    <a href="https://zack420yah.github.io/Finance-Tracker/" target="_blank" style="color:#00bcd4;font-weight:700;">View Demo</a>`,
+                project5: `<h4>Recipe Finder</h4>
+                    <p>This app allows users to search for recipes based on ingredients they have at home. Built with HTML, CSS, and JavaScript, it features a clean interface and easy navigation.</p>
+                    <a href="https://zack420yah.github.io/Recipe-Finder/" target="_blank" style="color:#00bcd4;font-weight:700;">View Demo</a>`,
+                project6: `<h4>Quiz-App</h4>
+                    <p>This quiz application tests users' knowledge on various topics. It features multiple-choice questions, score tracking, and a user-friendly interface.</p>
+                    <a href="https://zack420yah.github.io/Quiz-App/" target="_blank" style="color:#00bcd4;font-weight:700;">View Demo</a>`
+            };
+            document.getElementById('project-details').innerHTML = details[projectId] || '';
+        }
+
+        // Contact form interactivity
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('successMessage').style.display = 'block';
+            this.reset();
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
